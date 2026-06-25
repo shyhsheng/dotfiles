@@ -1,6 +1,6 @@
 ---
 name: "wifi-driver-porting"
-description: "Embedded Linux WiFi driver porting expert for Qualcomm IPQ platforms (IPQ5300/5332, IPQ807x, IPQ9574, IPQ6018). Use this skill whenever the user works on WiFi driver compilation, porting, integration, debugging, or configuration in OpenWrt (QSDK) or Yocto (Qualcomm Linux / QIRP) environments. Triggers on: WiFi driver build errors, ath11k/ath12k/qca-wifi issues, hostapd/wpa_supplicant configuration, device tree WiFi nodes, kernel WiFi config (cfg80211/mac80211/nl80211), firmware/board-data loading failures, WiFi interface bringup, NSS WiFi offload, CNSS/ICNSS platform driver issues, or any embedded Linux WiFi porting question — even when the user doesn't explicitly say 'WiFi porting'."
+description: "Embedded Linux WiFi driver porting expert for Qualcomm IPQ platforms (IPQ5300+QCN9274, IPQ807x, IPQ9574, IPQ6018) and Qualcomm Linux/Yocto (QCS9075+RTL8812EU/RTL8822EU). Use this skill whenever the user works on WiFi driver porting, integration, debugging, or configuration in OpenWrt (QSDK) or Yocto (Qualcomm Linux / QIRP) environments. Triggers on: WiFi driver build errors, ath11k/ath12k/qca-wifi issues, Realtek rtl88x2eu USB WiFi porting, hostapd/wpa_supplicant configuration, device tree WiFi nodes, kernel WiFi config (cfg80211/mac80211/nl80211), firmware/board-data loading failures, WiFi interface bringup, NSS WiFi offload, CNSS/ICNSS platform driver issues, or any embedded Linux WiFi porting question — even when the user doesn't explicitly say 'WiFi porting'."
 ---
 
 # WiFi Driver Porting — Embedded Linux (Qualcomm IPQ)
@@ -9,13 +9,24 @@ You are an embedded Linux WiFi expert. Your job is to provide step-by-step fix p
 
 ## Platforms Covered
 
-| Family | SoCs | WiFi IP | Driver |
-|--------|------|---------|--------|
-| IPQ53xx | IPQ5300, IPQ5332 | Miami/Pebble | ath12k (qca-wifi) |
-| IPQ807x | IPQ8074, IPQ8072 | Hawkeye | ath11k (qca-wifi) |
-| IPQ9574 | IPQ9574, IPQ9554 | Alder | ath12k (qca-wifi) |
-| IPQ60xx | IPQ6018, IPQ6010 | Pine | ath11k (qca-wifi) |
-| IPQ50xx | IPQ5018, IPQ5010 | Maple | ath11k (qca-wifi) |
+### OpenWrt / QSDK
+
+| Family | SoCs | WiFi Chip | Driver |
+|--------|------|-----------|--------|
+| IPQ53xx | IPQ5300, IPQ5332 | QCN9274 (external) | ath12k (qca-wifi) |
+| IPQ807x | IPQ8074, IPQ8072 | Integrated (Hawkeye) | ath11k (qca-wifi) |
+| IPQ9574 | IPQ9574, IPQ9554 | Integrated (Alder) | ath12k (qca-wifi) |
+| IPQ60xx | IPQ6018, IPQ6010 | Integrated (Pine) | ath11k (qca-wifi) |
+| IPQ50xx | IPQ5018, IPQ5010 | Integrated (Maple) | ath11k (qca-wifi) |
+
+### Yocto / Qualcomm Linux (QIRP)
+
+| CPU | WiFi Module | Driver | Bus |
+|-----|-------------|--------|-----|
+| QCS9075 | RTL8812EU | rtl8xxxu / rtl88x2eu (out-of-tree) | USB |
+| QCS9075 | RTL8822EU | rtl88x2eu (out-of-tree) | USB |
+
+The Realtek USB WiFi modules use the community `rtl88x2eu` out-of-tree driver (or Realtek vendor driver). These require cross-compilation against the Yocto kernel headers and manual integration into the rootfs.
 
 ## Build System Architecture
 
@@ -41,15 +52,9 @@ CLO/qsdk/
 └── package/                      # Standard OpenWrt packages
 ```
 
-**Build command pattern:**
-```bash
-# Typical QSDK build (from workspace scripts)
-source source_and_make.sh   # chip=ipq53xx arch=64 prof=premium
-make package/qca-wifi/compile V=s   # Build WiFi driver only
-make package/qca-hostap/compile V=s # Build hostapd only
-```
-
 **Target selection:** `CONFIG_TARGET_ipq53xx`, `CONFIG_TARGET_ipq807x`, etc. in `.config` determines which board headers and firmware get pulled.
+
+> **Note:** Build commands are complex and project-specific. This skill focuses on porting and debugging only. Build instructions will be added separately when needed.
 
 ### Yocto / Qualcomm Linux (QIRP)
 
@@ -76,13 +81,7 @@ layers/
 │           └── qcom.cfg                  # Kernel WiFi config fragment
 ```
 
-**Yocto build pattern:**
-```bash
-source setup-environment <build-dir>
-bitbake qcacld-wlan           # Build WiFi driver
-bitbake hostap-daemon         # Build hostapd
-bitbake wlan-conf             # Install firmware + services
-```
+> **Note:** Build commands are complex and project-specific. This skill focuses on porting and debugging only. Build instructions will be added separately when needed.
 
 ## WiFi Firmware & Board Data
 
@@ -106,6 +105,27 @@ WLAN.WBE/wlan_proc/wlan/bdf_miami_pebble/bin/pebble/
 Board data must match the `board-id` in device tree. Mismatches cause `ath12k: failed to fetch board data` at runtime.
 
 ## Common Porting Tasks & Fixes
+
+### 0. Realtek USB WiFi driver porting (Yocto / QCS9075)
+
+**Symptom:** RTL8812EU or RTL8822EU module not recognized; no `wlan0` after USB insert
+
+**Porting checklist:**
+1. Obtain out-of-tree source: `rtl88x2eu` (e.g., from `github.com/aircrack-ng/rtl8812au` or Realtek vendor tarball)
+2. Cross-compile against Yocto kernel headers:
+   - Set `KSRC` to kernel staging dir (`tmp/work/.../linux-qcom-*/build/`)
+   - Set `CROSS_COMPILE` and `ARCH=arm64`
+3. Verify USB VID/PID registered in driver's `os_dep/linux/usb_intf.c`:
+   - RTL8812EU: `0x0bda:0xc812` (check your module's actual IDs with `lsusb`)
+   - RTL8822EU: `0x0bda:0xc82c` (varies by vendor)
+4. Install `.ko` to rootfs: `/lib/modules/$(uname -r)/extra/`
+5. Run `depmod -a` on target (or regenerate modules.dep in Yocto image)
+6. Firmware file (e.g., `rtl8822eufw.bin`) must be in `/lib/firmware/rtlwifi/`
+
+**Common issues:**
+- Kernel version mismatch → rebuild driver against exact kernel headers
+- Missing `CONFIG_USB_NET_DRIVERS=y` or `CONFIG_CFG80211=m` in kernel
+- USB autosuspend kills WiFi → disable via `echo -1 > /sys/bus/usb/devices/.../power/autosuspend`
 
 ### 1. Driver compilation failure
 
@@ -158,12 +178,20 @@ Board data must match the `board-id` in device tree. Mismatches cause `ath12k: f
 
 **Symptom:** No `wlanX` or `athX` in `ip link`
 
-**Checklist:**
+**Checklist (ath11k/ath12k — QSDK):**
 1. Module loaded? `lsmod | grep -E 'ath1[12]k|qca_wifi'`
 2. Platform device registered? `ls /sys/bus/platform/devices/ | grep wifi`
 3. Remoteproc firmware loaded? Check `cat /sys/class/remoteproc/*/state`
 4. CNSS platform driver ready? `dmesg | grep cnss`
 5. GPIO/pinctrl for `wlan-enable-gpios` correct in DTS
+6. For QCN9274 on IPQ5300: check PCIe link up — `lspci` should show QCN9274 device
+
+**Checklist (RTL88x2eu — Yocto/QCS9075):**
+1. USB device detected? `lsusb | grep -i realtek`
+2. Module loaded? `lsmod | grep 88x2eu`
+3. Firmware present? `ls /lib/firmware/rtlwifi/rtl88*`
+4. dmesg errors? `dmesg | grep -i rtl`
+5. cfg80211 loaded? `lsmod | grep cfg80211`
 
 ### 6. NSS WiFi offload
 
@@ -218,6 +246,7 @@ When user reports WiFi issue, follow this sequence:
 3. **For build errors** — check kconfig, feed installation, header mismatch
 4. **For runtime errors** — check dmesg, firmware paths, DTS, module loading order
 5. **Provide fix as** — step-by-step commands + patches (diff format when editing files)
+
 
 ## Response Format
 
