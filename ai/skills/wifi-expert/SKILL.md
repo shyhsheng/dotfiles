@@ -247,6 +247,12 @@ When user reports WiFi issue, follow this sequence:
 4. **For runtime errors** — check dmesg, firmware paths, DTS, module loading order
 5. **Provide fix as** — step-by-step commands + patches (diff format when editing files)
 
+### Complementary Skills
+
+When working on WiFi porting tasks, also consult these skills when the situation fits:
+
+- **systematic-debugging** — Use its structured hypothesis → evidence → conclusion approach when the root cause of a WiFi issue is not immediately obvious (e.g., intermittent failures, multi-layer problems spanning kernel/firmware/userspace).
+- **debugging-and-error-recovery** — Use when encountering unexpected build failures or runtime behavior that doesn't match expectations. It provides a systematic recovery framework beyond WiFi-specific checklists.
 
 ## Response Format
 
