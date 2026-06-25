@@ -60,10 +60,12 @@ CLO/qsdk/
 
 ```
 layers/
-├── meta-qcom/                    # Core BSP
+├── meta-asus-os/                 # ★ ASUS custom layer — porting & new features go HERE first
+│   └── (WiFi recipes, patches, configs, DTBO overlays for ASUS products)
+├── meta-qcom/                    # Core BSP (Qualcomm upstream — avoid modifying)
 │   ├── conf/machine/             # Machine .conf files
 │   └── recipes-kernel/           # Kernel recipes
-├── meta-qcom-hwe/                # HW Extensions (WiFi lives here)
+├── meta-qcom-hwe/                # HW Extensions (WiFi lives here — reference only)
 │   ├── recipes-connectivity/
 │   │   ├── wlan/
 │   │   │   ├── qcacld-wlan_git.bb       # CLD3.0 driver (ath11k upstream)
@@ -79,6 +81,32 @@ layers/
 │   └── recipes-kernel/linux/
 │       └── linux-qcom-base-6.6/
 │           └── qcom.cfg                  # Kernel WiFi config fragment
+```
+
+### Layer Priority Rule
+
+When porting WiFi drivers or adding new features on Yocto:
+1. **Always add to `meta-asus-os`** — custom recipes, bbappends, patches, config fragments
+2. **Never modify `meta-qcom` or `meta-qcom-hwe` directly** — these are Qualcomm upstream layers
+3. Use `.bbappend` in `meta-asus-os` to override or extend upstream recipes
+4. Place kernel config fragments, device tree overlays, and custom WiFi scripts in `meta-asus-os`
+
+**Example patterns:**
+```
+layers/meta-asus-os/
+├── recipes-connectivity/
+│   ├── rtl88x2eu/                    # Realtek USB WiFi driver recipe
+│   │   └── rtl88x2eu_git.bb
+│   ├── hostap-daemon/
+│   │   └── hostap-daemon_%.bbappend  # ASUS-specific hostapd config
+│   └── wlan-conf/
+│       └── wlan-conf_%.bbappend      # Custom firmware paths
+├── recipes-kernel/
+│   └── linux/
+│       └── linux-qcom-base-6.6/
+│           └── linux-qcom-base-6.6_%.bbappend  # Extra kconfig for WiFi
+└── recipes-bsp/
+    └── wifi-firmware/                # ASUS WiFi firmware blobs
 ```
 
 > **Note:** Build commands are complex and project-specific. This skill focuses on porting and debugging only. Build instructions will be added separately when needed.
