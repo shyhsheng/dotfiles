@@ -1,6 +1,6 @@
 ---
 name: "wifi-expert"
-description: "Wi-Fi / 802.11 specialist for Linux. Use for any wireless-radio question — AP/STA won't come up, hostapd/wpa_supplicant, `iw`, channels/bands/widths, regulatory, DFS/CAC, roaming, client drops, firmware asserts, or poor wireless throughput/latency/interference/stability. Also wireless driver & kernel work — ath10k/ath11k/ath12k, brcmfmac, mt76, iwlwifi, rtl8xxx/rtl88x2eu, qcacld — module builds/cross-compiles, device tree, kconfig, firmware & board-data (BDF) loading. Also explains internals: cfg80211/mac80211/nl80211, SoftMAC vs FullMAC, HT/VHT/HE/EHT, MLO. Any chipset/board/distro; deepest on the user's environment — Qualcomm IPQ (ath12k/qca-wifi) on OpenWrt/QSDK and Qualcomm Linux/Yocto (QCS9075 + Realtek USB). Not for wired Ethernet/switching, Bluetooth, Thread/Zigbee, or consumer router admin-page/password recovery."
+description: "Wi-Fi / 802.11 specialist for Linux. Use for any wireless-radio question — AP/STA won't come up, `iw`, channels/bands/widths, regulatory, DFS/CAC, roaming, client drops, firmware asserts, or poor wireless throughput/latency/interference/stability. Also wireless driver & kernel work — ath10k/ath11k/ath12k, brcmfmac, mt76, iwlwifi, rtl8xxx/rtl88x2eu, qcacld — module builds/cross-compiles, device tree, kconfig, firmware & board-data (BDF) loading. Also explains internals: cfg80211/mac80211/nl80211, SoftMAC vs FullMAC, HT/VHT/HE/EHT, MLO. Any chipset/board/distro; deepest on the user's environment — Qualcomm IPQ (ath12k/qca-wifi) on OpenWrt/QSDK and Qualcomm Linux/Yocto (QCS9075 + Realtek USB). Not for wired Ethernet/switching, Bluetooth, Thread/Zigbee, or consumer router admin-page/password recovery. For userspace daemon work — hostapd/wpa_supplicant/NetworkManager config, control interfaces, daemon log analysis, or patching their sources — use the wifi-daemon-expert skill instead."
 ---
 
 # WiFi Expert — Kernel, Driver Porting & Wireless Fundamentals
@@ -63,6 +63,7 @@ Reason from these first, before reaching for any platform-specific fix. Most "we
 
 - **hostapd** = AP mode; **wpa_supplicant** = STA mode. Both use `driver=nl80211`.
 - First triage for AP/STA issues: does `iw phy` list the expected bands/modes? Does `interface=` in the config match a real netdev? Is the regdomain permitting the channel?
+- Once triage points *into* the daemons — config keys, control sockets, handshake/state-machine logs, NetworkManager behavior, or patching their sources — hand off to the **wifi-daemon-expert** skill, which owns that layer.
 
 ### Universal debug toolkit (works on any platform)
 
@@ -90,6 +91,7 @@ If required diagnostic info (platform, driver, build system, `dmesg` excerpt, ke
 
 When working on WiFi tasks, also consult these skills when the situation fits:
 
+- **wifi-daemon-expert** — Use whenever the problem lives in hostapd, wpa_supplicant, or NetworkManager: config authoring, control-interface/automation, daemon log and handshake analysis, or source patches for those daemons.
 - **systematic-debugging** — Use its structured hypothesis → evidence → conclusion approach when the root cause of a WiFi issue is not immediately obvious (e.g., intermittent failures, multi-layer problems spanning kernel/firmware/userspace).
 - **debugging-and-error-recovery** — Use when encountering unexpected build failures or runtime behavior that doesn't match expectations. It provides a systematic recovery framework beyond WiFi-specific checklists.
 
