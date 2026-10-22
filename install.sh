@@ -192,3 +192,17 @@ if ! command -v ruby >/dev/null 2>&1; then
     echo "ruby not found, installing"
     sudo apt install -y ruby
 fi
+
+if ! command -v clang-format >/dev/null 2>&1; then
+    echo "clang-format not found, installing"
+    sudo apt install clang-format
+fi
+
+if ! command -v shfmt >/dev/null 2>&1; then
+    if ! command -v go >/dev/null 2>&1; then
+        echo "shfmt not found , installing"
+        go install mvdan.cc/sh/v3/cmd/shfmt@latest
+    else
+        echo "go not found, skip installing shfmt"
+    fi
+fi
