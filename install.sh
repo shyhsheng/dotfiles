@@ -38,12 +38,6 @@ link_if_not_exists ~/.config/dotfiles/nvim ~/.config/nvim
 link_if_not_exists ~/.config/dotfiles/tmux ~/.config/tmux
 link_if_not_exists ~/.config/dotfiles/kitty ~/.config/kitty
 link_if_not_exists ~/.config/dotfiles/bashenv/inputrc ~/.inputrc
-link_if_not_exists ~/.config/dotfiles/bashenv/systemd/user/tmux.service ~/.config/systemd/user/tmux.service \
-                    && { systemctl --user daemon-reload
-                       systemctl --user enable tmux.service
-                       systemctl --user start tmux.service
-                       loginctl enable-linger "$USER"
-                    }
 link_if_not_exists ~/.config/dotfiles/sesh ~/.config/sesh
 link_if_not_exists ~/.config/dotfiles/copilot/instructions ~/copilot/instructions
 
