@@ -4,3 +4,6 @@
 [submodule "ai-skills/agent-skills"]
 	path = ai-skills/agent-skills
 	url = https://github.com/addyosmani/agent-skills.git
+[submodule "ai-skills/superpowers"]
+	path = ai-skills/superpowers
+	url = https://github.com/obra/superpowers.git
