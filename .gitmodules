@@ -1,3 +1,6 @@
 [submodule "ai-skills/andrej-karpathy-skills"]
 	path = ai-skills/andrej-karpathy-skills
 	url = https://github.com/multica-ai/andrej-karpathy-skills.git
+[submodule "ai-skills/agent-skills"]
+	path = ai-skills/agent-skills
+	url = https://github.com/addyosmani/agent-skills.git
