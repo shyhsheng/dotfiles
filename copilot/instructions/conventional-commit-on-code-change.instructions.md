@@ -2,6 +2,7 @@
 name: "Conventional Commit On Code Change"
 description: "Use when adding, modifying, refactoring, or fixing code in any project. Always provide Conventional Commit message suggestions whenever code changes are introduced."
 applyTo: "**"
+trigger: always_on
 ---
 # Conventional Commit Requirement
 

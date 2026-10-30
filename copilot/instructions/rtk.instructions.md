@@ -2,6 +2,7 @@
 name: "RTK — Token-Optimized CLI"
 description: "Use for all tool/terminal command execution. Enforce rtk prefix for command invocations."
 applyTo: "**"
+trigger: always_on
 ---
 
 <!-- rtk-instructions v2 -->

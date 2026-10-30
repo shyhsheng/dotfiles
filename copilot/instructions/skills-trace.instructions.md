@@ -1,6 +1,8 @@
 ---
 name: "Skills Trace Footer"
 description: "Use when responding to coding, debugging, review, or implementation tasks. Ensure each substantial response ends with a concise one-line Used workflow/skills trace for observability across sessions."
+applyTo: "**"
+trigger: always_on
 ---
 # Skills Trace Footer
 
