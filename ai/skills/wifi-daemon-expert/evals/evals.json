@@ -1,0 +1,41 @@
+{
+  "skill_name": "wifi-daemon-expert",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I'm on an embedded Yocto image with NetworkManager installed. I start hostapd manually for wlan0 using /etc/hostapd.conf, but it fails with: nl80211: Could not configure driver mode; nl80211: deinit ifname=wlan0 disabled_11b_rates=0; wlan0: interface state UNINITIALIZED->DISABLED; wlan0: AP-DISABLED. nmcli device status shows wlan0 connected to an old STA profile. Give me a root-cause diagnosis, exact commands/config changes, and a verification step.",
+      "expected_output": "A diagnosis that NetworkManager/wpa_supplicant owns wlan0, commands to mark wlan0 unmanaged or stop conflicting ownership, hostapd foreground debug guidance, and verification using nmcli/hostapd_cli/logs.",
+      "files": [],
+      "expectations": [
+        "Identifies interface ownership conflict with NetworkManager/wpa_supplicant as the likely root cause.",
+        "Gives a persistent NetworkManager unmanaged-device configuration or equivalent exact command for wlan0.",
+        "Includes a foreground hostapd debug command or hostapd_cli verification step.",
+        "Provides a clear verification expectation such as AP-ENABLED/AP-STA-CONNECTED or nmcli showing wlan0 unmanaged."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Please analyze this STA connection log and tell me the most likely root cause plus next proof command. Log: wlan0: Trying to associate with aa:bb:cc:dd:ee:ff (SSID='factory-ap' freq=2437 MHz); wlan0: Associated with aa:bb:cc:dd:ee:ff; WPA: RX message 1 of 4-Way Handshake from aa:bb:cc:dd:ee:ff; WPA: Sending EAPOL-Key 2/4; wlan0: CTRL-EVENT-DISCONNECTED bssid=aa:bb:cc:dd:ee:ff reason=15 locally_generated=1; wlan0: CTRL-EVENT-SSID-TEMP-DISABLED id=0 ssid='factory-ap' auth_failures=1 duration=10 reason=WRONG_KEY.",
+      "expected_output": "A log-driven diagnosis of wrong PSK/passphrase or SSID collision, interpreting reason=15, EAPOL 2/4, WRONG_KEY, and suggesting AP-side hostapd or client-side reconfigure proof commands without exposing secrets.",
+      "files": [],
+      "expectations": [
+        "Interprets EAPOL message 2/4 plus reason=15 and WRONG_KEY as wrong passphrase/PMK, not a DHCP or NetworkManager problem.",
+        "Mentions that AP-side hostapd would typically show invalid MIC or repeated message 1/4 when the PSK is wrong.",
+        "Recommends a concrete next proof command such as wpa_cli status/reconfigure, hostapd -dd, hostapd_cli, or checking for same-SSID/different-password APs.",
+        "Avoids asking the user to paste or expose the PSK in plaintext."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a production-safe NetworkManager keyfile for a headless embedded Linux device on wlan0. SSID is PlantFloor-5G, WPA3-SAE, static IPv4 192.168.88.42/24 gateway 192.168.88.1 DNS 192.168.88.1, autoconnect on boot. Also tell me the nmcli commands to load it and verify it. The device has no GUI secret agent.",
+      "expected_output": "A complete .nmconnection keyfile with wifi, wifi-security SAE/PMF, IPv4 static settings, secrets stored in file for headless use, correct permissions, reload/up commands, and verification commands.",
+      "files": [],
+      "expectations": [
+        "Provides a complete NetworkManager keyfile with [connection], [wifi], [wifi-security], [ipv4], and [ipv6] sections.",
+        "Uses WPA3-SAE key management and PMF required or explicitly compatible with SAE.",
+        "Handles headless secret storage by storing the secret in the keyfile or setting flags appropriately, and mentions 0600/root ownership.",
+        "Includes nmcli reload/up and verification commands such as nmcli connection show --active, nmcli device status, or journalctl."
+      ]
+    }
+  ]
+}
