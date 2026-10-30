@@ -43,8 +43,21 @@ link_if_not_exists "${DOTFILES_DIR}/tmux" "${HOME}/.config/tmux"
 link_if_not_exists "${DOTFILES_DIR}/kitty" "${HOME}/.config/kitty"
 link_if_not_exists "${DOTFILES_DIR}/bashenv/inputrc" "${HOME}/.inputrc"
 link_if_not_exists "${DOTFILES_DIR}/sesh" "${HOME}/.config/sesh"
-link_if_not_exists "${DOTFILES_DIR}/copilot/instructions" "${HOME}/copilot/instructions"
 
+link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.copilot/instructions"
+link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.gemini/rules"
+
+DOTFILES_AI_DIR="${DOTFILES_DIR}/ai/skills"
+for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills"; do
+    mkdir -p "$DST_AI_DIR"
+    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/brainstorming" "${DST_AI_DIR}/brainstorming"
+    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/systematic-debugging" "${DST_AI_DIR}/systematic-debugging"
+    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/test-driven-development" "${DST_AI_DIR}/test-driven-development"
+    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/verification-before-completion" "${DST_AI_DIR}/verification-before-completion"
+    link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/debugging-and-error-recovery" "${DST_AI_DIR}/debugging-and-error-recovery"
+    link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/git-workflow-and-versioning" "${DST_AI_DIR}/git-workflow-and-versioning"
+    link_if_not_exists "${DOTFILES_AI_DIR}/andrej-karpathy-skills/skills/karpathy-guidelines" "${DST_AI_DIR}/karpathy-guidelines"
+done
 ### ============================================================================
 ### 3. Git Configuration
 ### ============================================================================
