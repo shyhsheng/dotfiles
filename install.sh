@@ -4,6 +4,11 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASHRC_FILE="${HOME}/.bashrc"
 
+FORCE=false
+if [[ "${1:-}" == "-f" || "${1:-}" == "--force" ]]; then
+    FORCE=true
+fi
+
 log_info() { echo "[INFO] $*"; }
 log_skip() { echo "[SKIP] $*"; }
 log_link() { echo "[LINK] $*"; }
@@ -14,7 +19,11 @@ log_link() { echo "[LINK] $*"; }
 touch "${BASHRC_FILE}"
 if grep -Fq "bashenv/bashenv.bash" "${BASHRC_FILE}"; then
     log_skip "bashenv.bash already sourced in ${BASHRC_FILE}"
-else
+    if [ "${FORCE}" = false ]; then
+        log_info "Already installed. Use -f to force re-run."
+        exit 0
+    fi
+elif [ "${FORCE}" = false ]; then
     echo ". \"${DOTFILES_DIR}/bashenv/bashenv.bash\"" >> "${BASHRC_FILE}"
     log_info "Added bashenv.bash to ${BASHRC_FILE}"
 fi
