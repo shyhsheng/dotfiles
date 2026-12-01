@@ -70,6 +70,8 @@ for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills"; do
     link_if_not_exists "${DOTFILES_AI_DIR}/github-issue-writing-editor" "${DST_AI_DIR}/github-issue-writing-editor"
     link_if_not_exists "${DOTFILES_AI_DIR}/wifi-expert" "${DST_AI_DIR}/wifi-expert"
     link_if_not_exists "${DOTFILES_AI_DIR}/wifi-daemon-expert" "${DST_AI_DIR}/wifi-daemon-expert"
+    link_if_not_exists "${DOTFILES_AI_DIR}/handoff" "${DST_AI_DIR}/handoff"
+    link_if_not_exists "${DOTFILES_AI_DIR}/resume-handoff" "${DST_AI_DIR}/resume-handoff"
 done
 ### ============================================================================
 ### 3. Git Configuration
