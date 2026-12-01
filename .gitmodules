@@ -10,3 +10,6 @@
 [submodule "ai-skills/skills"]
 	path = ai/skills/skills
 	url = https://github.com/anthropics/skills.git
+[submodule "ai/skills/drawio-skill"]
+	path = ai/skills/drawio-skill
+	url = https://github.com/Agents365-ai/drawio-skill.git

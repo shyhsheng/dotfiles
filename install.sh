@@ -66,6 +66,7 @@ for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills"; do
     link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/debugging-and-error-recovery" "${DST_AI_DIR}/debugging-and-error-recovery"
     link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/git-workflow-and-versioning" "${DST_AI_DIR}/git-workflow-and-versioning"
     link_if_not_exists "${DOTFILES_AI_DIR}/andrej-karpathy-skills/skills/karpathy-guidelines" "${DST_AI_DIR}/karpathy-guidelines"
+    link_if_not_exists "${DOTFILES_AI_DIR}/drawio-skill/skills/drawio-skill" "${DST_AI_DIR}/drowio-skill"
     link_if_not_exists "${DOTFILES_AI_DIR}/github-issue-writing-editor" "${DST_AI_DIR}/github-issue-writing-editor"
     link_if_not_exists "${DOTFILES_AI_DIR}/wifi-expert" "${DST_AI_DIR}/wifi-expert"
     link_if_not_exists "${DOTFILES_AI_DIR}/wifi-daemon-expert" "${DST_AI_DIR}/wifi-daemon-expert"
