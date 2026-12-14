@@ -55,9 +55,10 @@ link_if_not_exists "${DOTFILES_DIR}/sesh" "${HOME}/.config/sesh"
 
 link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.copilot/instructions"
 link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.gemini/rules"
+link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.claude/rules"
 
 DOTFILES_AI_DIR="${DOTFILES_DIR}/ai/skills"
-for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills"; do
+for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills" "${HOME}/.claude/skills"; do
     mkdir -p "$DST_AI_DIR"
     link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/brainstorming" "${DST_AI_DIR}/brainstorming"
     link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/systematic-debugging" "${DST_AI_DIR}/systematic-debugging"
