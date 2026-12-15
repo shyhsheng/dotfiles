@@ -57,23 +57,7 @@ link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.copilot/instructi
 link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.gemini/rules"
 link_if_not_exists "${DOTFILES_DIR}/ai/instructions" "${HOME}/.claude/rules"
 
-DOTFILES_AI_DIR="${DOTFILES_DIR}/ai/skills"
-for DST_AI_DIR in "${HOME}/.copilot/skills" "${HOME}/.gemini/skills" "${HOME}/.claude/skills"; do
-    mkdir -p "$DST_AI_DIR"
-    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/brainstorming" "${DST_AI_DIR}/brainstorming"
-    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/systematic-debugging" "${DST_AI_DIR}/systematic-debugging"
-    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/test-driven-development" "${DST_AI_DIR}/test-driven-development"
-    link_if_not_exists "${DOTFILES_AI_DIR}/superpowers/skills/verification-before-completion" "${DST_AI_DIR}/verification-before-completion"
-    link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/debugging-and-error-recovery" "${DST_AI_DIR}/debugging-and-error-recovery"
-    link_if_not_exists "${DOTFILES_AI_DIR}/agent-skills/skills/git-workflow-and-versioning" "${DST_AI_DIR}/git-workflow-and-versioning"
-    link_if_not_exists "${DOTFILES_AI_DIR}/andrej-karpathy-skills/skills/karpathy-guidelines" "${DST_AI_DIR}/karpathy-guidelines"
-    link_if_not_exists "${DOTFILES_AI_DIR}/drawio-skill/skills/drawio-skill" "${DST_AI_DIR}/drowio-skill"
-    link_if_not_exists "${DOTFILES_AI_DIR}/github-issue-writing-editor" "${DST_AI_DIR}/github-issue-writing-editor"
-    link_if_not_exists "${DOTFILES_AI_DIR}/wifi-expert" "${DST_AI_DIR}/wifi-expert"
-    link_if_not_exists "${DOTFILES_AI_DIR}/wifi-daemon-expert" "${DST_AI_DIR}/wifi-daemon-expert"
-    link_if_not_exists "${DOTFILES_AI_DIR}/handoff" "${DST_AI_DIR}/handoff"
-    link_if_not_exists "${DOTFILES_AI_DIR}/resume-handoff" "${DST_AI_DIR}/resume-handoff"
-done
+link_if_not_exists "${DOTFILES_DIR}/ai/skillshare" "${HOME}/.config/skillshare"
 ### ============================================================================
 ### 3. Git Configuration
 ### ============================================================================
@@ -237,6 +221,18 @@ if ! command -v shfmt >/dev/null 2>&1; then
     else
         log_skip "go not found, skip installing shfmt"
     fi
+fi
+
+export PATH="${HOME}/.local/bin:${PATH}"
+if ! command -v skillshare >/dev/null 2>&1; then
+    log_info "skillshare not found, installing..."
+    curl -fsSL https://raw.githubusercontent.com/runkids/skillshare/main/install.sh | sh
+fi
+
+if command -v skillshare >/dev/null 2>&1; then
+    git -C "${DOTFILES_DIR}" submodule update --init --recursive
+    skillshare init --discover < /dev/null || true
+    skillshare sync < /dev/null
 fi
 
 log_info "All done!"
