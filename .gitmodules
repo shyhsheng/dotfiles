@@ -1,18 +1,6 @@
-[submodule "ai-skills/andrej-karpathy-skills"]
-	path = ai/skills/andrej-karpathy-skills
-	url = https://github.com/multica-ai/andrej-karpathy-skills.git
-[submodule "ai-skills/agent-skills"]
-	path = ai/skills/agent-skills
-	url = https://github.com/addyosmani/agent-skills.git
-[submodule "ai-skills/superpowers"]
-	path = ai/skills/superpowers
-	url = https://github.com/obra/superpowers.git
 [submodule "ai-skills/skills"]
 	path = ai/skills/skills
 	url = https://github.com/anthropics/skills.git
-[submodule "ai/skills/drawio-skill"]
-	path = ai/skills/drawio-skill
-	url = https://github.com/Agents365-ai/drawio-skill.git
 [submodule "ai/skills/mattpocock_skills"]
 	path = ai/skills/mattpocock_skills
 	url = https://github.com/mattpocock/skills.git

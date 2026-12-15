@@ -232,6 +232,7 @@ fi
 if command -v skillshare >/dev/null 2>&1; then
     git -C "${DOTFILES_DIR}" submodule update --init --recursive
     skillshare init --discover < /dev/null || true
+    skillshare install < /dev/null
     skillshare sync < /dev/null
 fi
 

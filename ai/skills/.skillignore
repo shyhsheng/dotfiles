@@ -1,24 +1,3 @@
-# Managed by skillshare: which skills under ai/skills are synced.
-# External repos (git submodules): exclude everything, then pick skills.
+# Exclude remaining git submodules not managed by skillshare install.
 /skills/
 /mattpocock_skills/
-
-/superpowers/*
-!/superpowers/skills/
-/superpowers/skills/*
-!/superpowers/skills/brainstorming/
-!/superpowers/skills/systematic-debugging/
-!/superpowers/skills/test-driven-development/
-!/superpowers/skills/verification-before-completion/
-
-/agent-skills/*
-!/agent-skills/skills/
-/agent-skills/skills/*
-!/agent-skills/skills/debugging-and-error-recovery/
-!/agent-skills/skills/git-workflow-and-versioning/
-
-/andrej-karpathy-skills/*
-!/andrej-karpathy-skills/skills/
-
-/drawio-skill/*
-!/drawio-skill/skills/

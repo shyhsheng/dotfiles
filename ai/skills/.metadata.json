@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "entries": {
+    "brainstorming": {
+      "source": "github.com/obra/superpowers/skills/brainstorming",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:28.968609628+08:00",
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "subdir": "skills/brainstorming",
+      "version": "522986d",
+      "tree_hash": "c28d843a67bc069f33eb256f9b2b52029e7feea8",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "file_hashes": {
+        "SKILL.md": "sha256:76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+        "builder-check-prompt.md": "sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+        "scripts/frame-template.html": "sha256:82b828d8cb1551238550355eff264e065482272961457e226598b25f9fb9cf0a",
+        "scripts/helper.js": "sha256:e295414bfd3e8c96fa8b805bdff987d07df32499506bc371b91b67b89b89d7c3",
+        "scripts/server.cjs": "sha256:763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+        "scripts/start-server.sh": "sha256:e017fb924d456497e1ebc903dd59e8f06dfaef922b436e5bd02f9c128b7a5048",
+        "scripts/stop-server.sh": "sha256:0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+        "visual-companion.md": "sha256:508018aaf70a317f74b3c74e6c8f8f32aecf8f05765826fd909a26a1b3cd3cc9"
+      }
+    },
+    "debugging-and-error-recovery": {
+      "source": "github.com/addyosmani/agent-skills/skills/debugging-and-error-recovery",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:33.113872543+08:00",
+      "repo_url": "https://github.com/addyosmani/agent-skills.git",
+      "subdir": "skills/debugging-and-error-recovery",
+      "version": "57d90c8",
+      "tree_hash": "2b3752dc81eaffb557c53d8c28894a2171b5f9bb",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "file_hashes": {
+        "SKILL.md": "sha256:1d3cf0730acb9d03f924689c9cde5f4f1afdc3d05cc6153a5e318299f8aa8db4",
+        "references/shared/agent-first-clis.md": "sha256:3ed1e7200a9abde33a251b9b3f3df5d0886145cf89858829c915f70c9203cb60"
+      }
+    },
+    "drawio-skill": {
+      "source": "github.com/Agents365-ai/drawio-skill/skills/drawio-skill",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:42.523358009+08:00",
+      "repo_url": "https://github.com/Agents365-ai/drawio-skill.git",
+      "subdir": "skills/drawio-skill",
+      "version": "29d3138",
+      "tree_hash": "9ff1570463d8f58a37fa47138c752b242be278fa",
+      "commit": "29d31383a52a0b0093455e20690a77fb15d77bcb",
+      "file_hashes": {
+        "LICENSE": "sha256:0d43b46456eda48a9054fbfa915ac80e150f5db5cf90714eda710c02e1df461a",
+        "SKILL.md": "sha256:f390f875d422c1e0d52daa1406ad1ccf11b6a6cb2faa58e6706dc2600aa95916",
+        "agents/openai.yaml": "sha256:ca8053ac6cec8b9fce47320e6cc902c615a8692e5cbb2cfa701863898862e0fc",
+        "data/SHAPE-INDEX-NOTICE.md": "sha256:dc6e070b9fd905c6a574614dd0c4403253ad8b7111e2f2f3892996b2729e26ab",
+        "data/databricks-icons.json": "sha256:760d80cdd57e5b7784b036d07ce49c149b78d362a35078c5f92171e2d268ec7c",
+        "data/diagram-ir.schema.json": "sha256:92891a36b4160a2a08398884fd0cbec224791c406a9107c923acf934f471e016",
+        "data/lobe-icons.json": "sha256:e7c309bd5ebf4df948563d48469090d0868432549f168319534215f79b0077cc",
+        "data/shape-index.json.gz": "sha256:f19d9f794775d91e196b0a8d1fce32d6dbbf9828f094bedc53e843c8131ee8ea",
+        "references/autolayout.md": "sha256:9ef4a79fc4bc4d1f6b0628707a5e40104d04a7837ce905176e6e471496d538c7",
+        "references/ci-gate.md": "sha256:4aff775b72567c0325b467805e9108187fa9e38c4df339c84a100028f3e65c50",
+        "references/cookbook.md": "sha256:c85e1373b685d4ed3ecdec115649da1f38de0ed7abce5ccbc15be2ca75d5ca59",
+        "references/databricks.md": "sha256:aa47283c8c875305569bcca8f83649912c7f8e8ceefef723220fdc139531c8c9",
+        "references/derasterize.md": "sha256:a4efd3152ba340299a92ae599d936fd07296d725a1a86efc79ed9a7b25754bb8",
+        "references/diagram-ir.md": "sha256:3a12b71703f1631b0cf6cfc5fb0faf46534a7f9382e1e5d26eecbcde685232d8",
+        "references/diagram-types.md": "sha256:958b6d0ab59b2731b6fb9d567a95d8c8cde596cddad18d5242304d916a78f7e1",
+        "references/live-infra.md": "sha256:87d92e8b8ae259a1433764f349ff8f8dd1f7991dba5d4c55198fb9fa1706580a",
+        "references/mcp.md": "sha256:f0c5463d653e734cbec1670a7cb82a58250b691335721f418c4cf6a424a8280a",
+        "references/mermaid-authoring.md": "sha256:b44d45322be91ee3b32da2badaa8ff53e6951350185bb71f7fb8f48ac9120b96",
+        "references/pr-bot.md": "sha256:c34a85d91ec4e5b79d7bfb42b725ae9f15435f1f2dc67b98f6d0523ada294d6f",
+        "references/security.md": "sha256:35f2072dcf1a01ead5dd72c971ac74bfc89a6c174667586bce495023070faa0e",
+        "references/semantic-workflows.md": "sha256:40a4130d1452bd49fea43bc04e16f646bf61c87ff9939487bf49f8abb20dbc01",
+        "references/shapes.md": "sha256:b696df00bb4d74afb93670adf0e58acd6e0eb5cf8145e40994851ec052a18c23",
+        "references/style-extraction.md": "sha256:9dfba198a0e0f610e2fdaecff29aa380984ba03c67d5a02c86b75106c95de2a0",
+        "references/style-presets.md": "sha256:b40f2dfd2cd21e244a9769d05b597d96dd2135518bea9478aa15d08616d848c6",
+        "references/toolbox.md": "sha256:261615c4b009c6cfcfe74d03756590fe74f0fb54e087135148eb51b9aa63ba7a",
+        "references/troubleshooting.md": "sha256:d88f7141a5a42d808e1f962bc4f2663068d42b53dac3b6d5016176eb7efe43d0",
+        "references/tubemap.md": "sha256:654db7cc5f5c757a28e0b64060e3c78880fa11045944810150af1770cd8107c1",
+        "references/xml-authoring.md": "sha256:9733296f91e687266fd5af7be30f9df3fa7eb86a81d4046d9aa68f36c809569e",
+        "scripts/aiicons.py": "sha256:96017e7e289eacbf7b304a623b207b6df2258fe04ffe9894d266bcde2c135c2d",
+        "scripts/asyncapiimports.py": "sha256:8a4e39f8933db55227575c23705b04a16551de1bbb833431c3462af8e881a3c2",
+        "scripts/autolayout.py": "sha256:d72e15eb0cfa356e9722c9824037d2fbd65840ee686324e87070d195d973a162",
+        "scripts/buildup.py": "sha256:d3937cac70ad1653b6c06e4d1179adb82a23229256e941cee242512b741f8324",
+        "scripts/c4.py": "sha256:82f349e1a5240984275f1fc9cfe21a91dd4124fbf42a61903439eaf90ceadd22",
+        "scripts/ciimports.py": "sha256:2f2663b3b6995e85b1a2ea12916ca58fb917871d66ea2eb36bb98f9cc47fe519",
+        "scripts/composeimports.py": "sha256:ae9c96282daa3f35ddba65a443456034ca9e7e6920a3db5b646ed8fe0a17909d",
+        "scripts/compress.py": "sha256:464689570eccf3a8992531164f03933380624e00f3e97c421e74a49c1d3250a7",
+        "scripts/dbxicons.py": "sha256:dfa302a7d803b6c710d7cfdf4fc06d959c8cd9e53ef1f73108f9d2946a03db16",
+        "scripts/diagram_ir.py": "sha256:05b2b64af048b797fa15ae1f44709a7ebb6f43bbe91b45d17e115ceaa6984fcc",
+        "scripts/diagramctl.py": "sha256:3d9749ceb9ef6bfb1a74ae5d8932e2cdd9289b1a1960f18ec5bded8c7915956a",
+        "scripts/diagramctl_mcp.py": "sha256:b2b270477ac04c29d9ed213f89662246e0fae9b6fa536e49b0808582a7fbb67c",
+        "scripts/dockerimports.py": "sha256:fec63be9291934c09636968c04878892fc5be0be14a050c933468a3503c3c985",
+        "scripts/drawio2mermaid.py": "sha256:c6bc00fd9d3e7f3f0534dddc4e519708559404e0c40c808ebc89312160b9e01c",
+        "scripts/drawio2pptx.py": "sha256:7fa749165bd5db8326af5d27920196d88b5c45e9ad33f8d99cdb3e615d9c4287",
+        "scripts/drawio_cli.py": "sha256:a4c1cd83d128b918cfe8dff09ccfecc4208c186b5d8531664549dc09c0680163",
+        "scripts/drawiodiff.py": "sha256:392396ad3633f30776208388165a3552f0faa894cf2f5ec45a1b0ce5101fdcba",
+        "scripts/drawiohtml.py": "sha256:d2c820586bec1dcd68c22c6d8c15b129a8b703241d21a041d63f3994b8edf069",
+        "scripts/edgeports.py": "sha256:429f1c8c0be958ef68418d38ddbf4af0e1da9d52f25015ecb599c74fa1b64f7a",
+        "scripts/encode_drawio_url.py": "sha256:47b77e4bc46226cc1a1cea29e93988877796d0a60706a2a38c7fd7910af3dfef",
+        "scripts/explain.py": "sha256:ce2dfff696714eb30491a8bb906467c12aea86d5685f393eb3d115a93bd4461d",
+        "scripts/goimports.py": "sha256:2a7c8767aa2a4df1bbf4cc331ca36b8841a7b0b498c5ac3d7ec793c735628035",
+        "scripts/graphqlerd.py": "sha256:efb1aa2c8c8111eb87c369eda3b7a0fbbcaac7bf185721a8a9f74ddcecfa88ea",
+        "scripts/heatmap.py": "sha256:91d0c98537bf31b14b8766f7ee98046a9142716df450a97b062092bdec532a73",
+        "scripts/jsimports.py": "sha256:db00d632c0475fc795c38a24ba4baa04e6cb1e94102c0b507615e8b2649a931a",
+        "scripts/k8simports.py": "sha256:7358c007133e421e15aaf0d97a1c7e5f349b11a0cbf296466e8722ef02cafa93",
+        "scripts/openapiimports.py": "sha256:2d29c8b205d862acd1201875dedbc91fc510266012bcb64f469902d7c365afdc",
+        "scripts/prdiff.py": "sha256:6299e9ec86ef87f684bf288032c2f1ee9aa111a7aafd81498bb8b0e0afd38978",
+        "scripts/protoimports.py": "sha256:76bf2d5ac2a2c5e2251568ed4e9e60a5cb38466392a91d7b84980047c70ecc34",
+        "scripts/pyclasses.py": "sha256:69718b170b7c3a255939566e4dde1f78f6debdc315be9547b6160845e9886a46",
+        "scripts/pyimports.py": "sha256:be4694ea358af1a66763ee8246e33b5b3ceca1b92b3fa09da1756febe25d43f6",
+        "scripts/raster2drawio.py": "sha256:7a81fad51336f01fa5791c354a3467994faea396b76d018d99c377c0374fcdb5",
+        "scripts/relabel.py": "sha256:98db0ebe5928754719ccf7c1ebcf661d14e010aed3962cc38bae57c25810c414",
+        "scripts/repair_png.py": "sha256:1a453cb88231813dcb5631456b0c7431eb59acd21570c7e749c1cce89ae31c4c",
+        "scripts/restyle.py": "sha256:b12ff51e133de46aff66ca70c546d82d2eba77673b872786c3f02a31996c7140",
+        "scripts/runbook.py": "sha256:56059a1bb86ff76047dc962b2fa8276b01090bc0bfe6051b388a8adb9bc5dc9c",
+        "scripts/rustimports.py": "sha256:06ac85292ee88677e6411c3ead0a0753b4391ab22410ed31a3757bce469df8a5",
+        "scripts/seqlayout.py": "sha256:527c522dfd1ccff1c252bb146f250710d0033385444ac3cc2a33ede11ee09fc4",
+        "scripts/shapesearch.py": "sha256:ac624fa2d532c1a72cc77ec0b2fd94a71e0baf4cd03ba339b60eb7a784e511b3",
+        "scripts/sqlerd.py": "sha256:f7d3202b1eb10c465526795e67f27e6b6ce2f83be35851b22abc04f2df5e509a",
+        "scripts/svgflow.py": "sha256:3053c99cbd88e999974d79855ab50fece2173e20cc74e7e8366c7e3ac979bb6f",
+        "scripts/tfimports.py": "sha256:4dc4d79f6ce99b4edc264b1dc64c70657c49ec060b5cc82260c969528db52563",
+        "scripts/tfstate.py": "sha256:aa2728eb203462621de7fde8eac9d2a3631252fd8b4b3ddd647f5fb596718ade",
+        "scripts/timelapse.py": "sha256:e57c1738897102be7ace16770abe9a796e1faa855b8022de90dff09d1555b87c",
+        "scripts/tubemap.py": "sha256:f3bf38c0ca6941ea5b96174275532748793a2246d91aad2459d485666881fb6e",
+        "scripts/validate.py": "sha256:1ea76b9b35680301ee73ac192418490887988e44d68f5c922a6ad94967892bbd",
+        "styles/built-in/colorblind-safe.json": "sha256:3b836988e6533c07bf0e6676cc35731e750f0fa659ab25e80bfef7087436f3eb",
+        "styles/built-in/corporate.json": "sha256:0cb0ba05b44e5938ce775bb917b6ffaa3a0501ceedbd610975cc6e909fe5e60b",
+        "styles/built-in/dark.json": "sha256:2a78d4da3b6bc747da7943597bb1d58e9ff12f5188192ecc09589570d6873fae",
+        "styles/built-in/default.json": "sha256:5340c1f80ab983f412e895d58d5dffb4949c246acc516702fd565675fec140e1",
+        "styles/built-in/handdrawn.json": "sha256:92a1fdca1bbb95e5239fca62b2da81d4035936a11ca690e026419a5c2508e541",
+        "styles/schema.json": "sha256:4886d76481285d584eaa7963053c1ec6786eb335b4f75e1093b66788dce148c0"
+      }
+    },
+    "git-workflow-and-versioning": {
+      "source": "github.com/addyosmani/agent-skills/skills/git-workflow-and-versioning",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:33.154775276+08:00",
+      "repo_url": "https://github.com/addyosmani/agent-skills.git",
+      "subdir": "skills/git-workflow-and-versioning",
+      "version": "57d90c8",
+      "tree_hash": "04ffa0aec0cc270cf41fe837640f576ab85d8a44",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "file_hashes": {
+        "SKILL.md": "sha256:eda099c54b9fd33ae280b315dba346d6ef56f3cba93f5f1940b71888ef794dd1",
+        "references/shared/agent-first-clis.md": "sha256:3ed1e7200a9abde33a251b9b3f3df5d0886145cf89858829c915f70c9203cb60"
+      }
+    },
+    "karpathy-guidelines": {
+      "source": "github.com/multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:35.075738752+08:00",
+      "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills.git",
+      "subdir": "skills/karpathy-guidelines",
+      "version": "2c60614",
+      "tree_hash": "e119339197d600aa39a24fd7a95c946800c9c949",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "file_hashes": {
+        "SKILL.md": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+      }
+    },
+    "systematic-debugging": {
+      "source": "github.com/obra/superpowers/skills/systematic-debugging",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:29.017742358+08:00",
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "subdir": "skills/systematic-debugging",
+      "version": "522986d",
+      "tree_hash": "3b1676fa82dd5df1bf484191646c6a80274ff1be",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "file_hashes": {
+        "SKILL.md": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+        "condition-based-waiting-example.ts": "sha256:40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+        "condition-based-waiting.md": "sha256:e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd",
+        "defense-in-depth.md": "sha256:09859b8ddde6fc68802c82565308403f9e19dbd8014c9760be6160dcf25f6f41",
+        "find-polluter.sh": "sha256:dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+        "root-cause-tracing.md": "sha256:75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
+      }
+    },
+    "test-driven-development": {
+      "source": "github.com/obra/superpowers/skills/test-driven-development",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:29.051287897+08:00",
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "subdir": "skills/test-driven-development",
+      "version": "522986d",
+      "tree_hash": "847144cf0824095922c0d4875648b9fa74877e1a",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "file_hashes": {
+        "SKILL.md": "sha256:64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "writing-good-tests.md": "sha256:51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+      }
+    },
+    "verification-before-completion": {
+      "source": "github.com/obra/superpowers/skills/verification-before-completion",
+      "type": "github-subdir",
+      "installed_at": "2026-12-15T21:29:29.067744542+08:00",
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "subdir": "skills/verification-before-completion",
+      "version": "522986d",
+      "tree_hash": "a4cb0b69aaefeab540947a7f1642bdaad810e37a",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "file_hashes": {
+        "SKILL.md": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+      }
+    }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "skills": [
+        "skills/brainstorming",
+        "skills/diagnosing-superpowers",
+        "skills/dispatching-parallel-agents",
+        "skills/executing-plans",
+        "skills/finishing-a-development-branch",
+        "skills/receiving-code-review",
+        "skills/requesting-code-review",
+        "skills/subagent-driven-development",
+        "skills/systematic-debugging",
+        "skills/test-driven-development",
+        "skills/using-git-worktrees",
+        "skills/using-superpowers",
+        "skills/verification-before-completion",
+        "skills/writing-plans",
+        "skills/writing-skills"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/addyosmani/agent-skills.git",
+      "skills": [
+        "skills/accessibility-engineering",
+        "skills/api-and-interface-design",
+        "skills/browser-testing-with-devtools",
+        "skills/ci-cd-and-automation",
+        "skills/code-review-and-quality",
+        "skills/code-simplification",
+        "skills/constraint-driven-development",
+        "skills/context-engineering",
+        "skills/debugging-and-error-recovery",
+        "skills/deprecation-and-migration",
+        "skills/documentation-and-adrs",
+        "skills/doubt-driven-development",
+        "skills/frontend-ui-engineering",
+        "skills/git-workflow-and-versioning",
+        "skills/idea-refine",
+        "skills/incremental-implementation",
+        "skills/interview-me",
+        "skills/observability-and-instrumentation",
+        "skills/performance-optimization",
+        "skills/planning-and-task-breakdown",
+        "skills/security-and-hardening",
+        "skills/shipping-and-launch",
+        "skills/source-driven-development",
+        "skills/spec-driven-development",
+        "skills/test-driven-development",
+        "skills/using-agent-skills"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills.git",
+      "skills": [
+        "skills/karpathy-guidelines"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/Agents365-ai/drawio-skill.git",
+      "skills": [
+        "skills/drawio-skill"
+      ]
+    }
+  ]
+}
