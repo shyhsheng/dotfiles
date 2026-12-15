@@ -1,3 +1,2 @@
-# Exclude remaining git submodules not managed by skillshare install.
+# Exclude remaining git submodule not managed by skillshare install.
 /skills/
-/mattpocock_skills/
