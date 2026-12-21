@@ -39,6 +39,15 @@ local function bufferline_selected(bg)
     vim.api.nvim_set_hl(0, "BufferLineBufferSelected", { fg = accent, bg = bg, bold = true })
     vim.api.nvim_set_hl(0, "BufferLineIndicatorSelected", { fg = accent, bg = bg })
     vim.api.nvim_set_hl(0, "BufferLineModifiedSelected", { fg = "#f7768e", bg = bg })
+    -- keep every other "selected" group (icon, close button, slant separator,
+    -- diagnostics...) on the same background so the tab has no visible seams
+    for hl_name in pairs(vim.api.nvim_get_hl(0, {})) do
+      if hl_name:match("^BufferLine.*Selected$") then
+        local hl = vim.api.nvim_get_hl(0, { name = hl_name, link = false })
+        hl.bg = bg
+        vim.api.nvim_set_hl(0, hl_name, hl)
+      end
+    end
   end
 end
 
@@ -48,17 +57,34 @@ local overrides = {
   kanagawa = bufferline_selected(),
 }
 
+local function apply_overrides(name)
+  for prefix, fn in pairs(overrides) do
+    if name:find("^" .. prefix) then
+      -- run after bufferline's own ColorScheme handler
+      vim.schedule(fn)
+      break
+    end
+  end
+end
+
+local group = vim.api.nvim_create_augroup("user_colorscheme", { clear = true })
 vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("user_colorscheme", { clear = true }),
+  group = group,
   callback = function(ev)
-    local name = ev.match
-    save(name)
-    for prefix, fn in pairs(overrides) do
-      if name:find("^" .. prefix) then
-        -- run after bufferline's own ColorScheme handler
-        vim.schedule(fn)
-        break
-      end
+    save(ev.match)
+    apply_overrides(ev.match)
+  end,
+})
+-- bufferline is lazy-loaded after the first colorscheme: re-apply once it exists
+vim.api.nvim_create_autocmd("User", {
+  group = group,
+  pattern = "LazyLoad",
+  callback = function(ev)
+    if ev.data == "bufferline.nvim" and vim.g.colors_name then
+      -- bufferline defines its highlight groups asynchronously after setup
+      vim.defer_fn(function()
+        apply_overrides(vim.g.colors_name)
+      end, 100)
     end
   end,
 })
