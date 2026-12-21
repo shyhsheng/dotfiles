@@ -68,6 +68,14 @@ function tmux-sync-env {
     export DISPLAY=$(tmux show-env | grep "^DISPLAY=" | cut -d= -f2); export SSH_AUTH_SOCK=$(tmux show-env | grep "^SSH_AUTH_SOCK=" | cut -d= -f2)
 }
 
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+
 . ~/.config/dotfiles/bashenv/android/android_envsetup.sh
 
 . ~/.config/dotfiles//bashenv/completion/tig-completion.bash
