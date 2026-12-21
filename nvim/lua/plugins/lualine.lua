@@ -1,11 +1,3 @@
--- Per-window filename shown in the winbar (also for splits)
-local winbar = {
-  lualine_c = {
-    { "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
-    { "filename", path = 0, symbols = { modified = " ●", readonly = " ", unnamed = "[No Name]" } },
-  },
-}
-
 return {
   {
     "nvim-lualine/lualine.nvim",
@@ -33,23 +25,6 @@ return {
 
       -- remove the clock
       opts.sections.lualine_z = {}
-
-      opts.winbar = winbar
-      opts.inactive_winbar = winbar
-      opts.options.disabled_filetypes.winbar = {
-        "neo-tree",
-        "dashboard",
-        "alpha",
-        "ministarter",
-        "snacks_dashboard",
-        "snacks_picker_list",
-        "snacks_picker_input",
-        "trouble",
-        "qf",
-        "help",
-        "aerial",
-        "Outline",
-      }
     end,
   },
 }
