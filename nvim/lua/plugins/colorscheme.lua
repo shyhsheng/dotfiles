@@ -30,11 +30,13 @@ local function save(name)
   end
 end
 
--- Per-theme palettes for line numbers (above / current / below) and bufferline
--- contrast, applied after every :colorscheme.
+-- Per-theme palettes for line numbers (gutter + above / current / below) and
+-- bufferline contrast, applied after every :colorscheme.
 -- key = prefix of vim.g.colors_name (e.g. "kanagawa" matches kanagawa-wave).
 local palettes = {
   tokyonight = {
+    gutter_bg = "#1b1e2d",
+    cursor_nr_bg = "#2e344f",
     nr_above = "#7aa2f7",
     nr_current = "#ff9e64",
     nr_below = "#bb9af7",
@@ -46,6 +48,8 @@ local palettes = {
     bl_mod = "#f7768e",
   },
   catppuccin = {
+    gutter_bg = "#181825",
+    cursor_nr_bg = "#313244",
     nr_above = "#89b4fa",
     nr_current = "#fab387",
     nr_below = "#cba6f7",
@@ -57,6 +61,8 @@ local palettes = {
     bl_mod = "#f38ba8",
   },
   kanagawa = {
+    gutter_bg = "#16161d",
+    cursor_nr_bg = "#2a2a37",
     nr_above = "#7e9cd8",
     nr_current = "#ffa066",
     nr_below = "#957fb8",
@@ -70,40 +76,57 @@ local palettes = {
 }
 
 local function apply_palette(p)
-  -- Line numbers: distinct colors for above / current / below
-  vim.api.nvim_set_hl(0, "LineNr", { fg = p.bl_fg })
-  vim.api.nvim_set_hl(0, "LineNrAbove", { fg = p.nr_above })
-  vim.api.nvim_set_hl(0, "LineNrBelow", { fg = p.nr_below })
-  vim.api.nvim_set_hl(0, "CursorLineNr", { fg = p.nr_current, bold = true })
+  -- Line numbers & gutter: distinct background from editor + above/current/below colors
+  vim.api.nvim_set_hl(0, "LineNr", { fg = p.bl_fg, bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "LineNrAbove", { fg = p.nr_above, bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "LineNrBelow", { fg = p.nr_below, bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "SignColumn", { bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "FoldColumn", { fg = p.bl_fg, bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "CursorLineNr", { fg = p.nr_current, bg = p.cursor_nr_bg, bold = true })
+  vim.api.nvim_set_hl(0, "CursorLineSign", { bg = p.cursor_nr_bg })
+  vim.api.nvim_set_hl(0, "CursorLineFold", { fg = p.nr_current, bg = p.cursor_nr_bg })
 
-  -- Bufferline: clear contrast between bar fill, unselected tabs, and active tab
-  vim.api.nvim_set_hl(0, "BufferLineFill", { fg = p.bl_fg, bg = p.bl_fill })
-  vim.api.nvim_set_hl(0, "BufferLineBackground", { fg = p.bl_fg, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineBufferVisible", { fg = p.bl_fg, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineCloseButton", { fg = p.bl_fg, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineCloseButtonVisible", { fg = p.bl_fg, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineModified", { fg = p.bl_mod, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineModifiedVisible", { fg = p.bl_mod, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineSeparator", { fg = p.bl_fill, bg = p.bl_bg })
-  vim.api.nvim_set_hl(0, "BufferLineSeparatorVisible", { fg = p.bl_fill, bg = p.bl_bg })
-
-  -- Keep icon/selected groups on matching backgrounds so slant tabs have no seams
-  for hl_name in pairs(vim.api.nvim_get_hl(0, {})) do
-    if hl_name:match("^BufferLine.*Selected$") then
-      local hl = vim.api.nvim_get_hl(0, { name = hl_name, link = false })
-      hl.bg = p.bl_sel_bg
-      vim.api.nvim_set_hl(0, hl_name, hl)
-    elseif hl_name:match("^BufferLineDevIcon") then
-      local hl = vim.api.nvim_get_hl(0, { name = hl_name, link = false })
-      hl.bg = p.bl_bg
-      vim.api.nvim_set_hl(0, hl_name, hl)
+  -- Bufferline: update its own highlight config + reset icon cache so dynamically
+  -- generated icon groups (MiniIcons / DevIcon) inherit the right tab backgrounds
+  local ok_cfg, bl_cfg = pcall(require, "bufferline.config")
+  local ok_hl, bl_hl = pcall(require, "bufferline.highlights")
+  if ok_cfg and ok_hl and bl_cfg.highlights then
+    local hls = bl_cfg.highlights
+    local patch = {
+      fill = { fg = p.bl_fg, bg = p.bl_fill },
+      background = { fg = p.bl_fg, bg = p.bl_bg },
+      buffer_visible = { fg = p.bl_fg, bg = p.bl_bg },
+      close_button = { fg = p.bl_fg, bg = p.bl_bg },
+      close_button_visible = { fg = p.bl_fg, bg = p.bl_bg },
+      modified = { fg = p.bl_mod, bg = p.bl_bg },
+      modified_visible = { fg = p.bl_mod, bg = p.bl_bg },
+      separator = { fg = p.bl_fill, bg = p.bl_bg },
+      separator_visible = { fg = p.bl_fill, bg = p.bl_bg },
+      buffer_selected = { fg = p.bl_sel_fg, bg = p.bl_sel_bg, bold = true, italic = false },
+      indicator_selected = { fg = p.bl_sel_fg, bg = p.bl_sel_bg },
+      close_button_selected = { fg = p.bl_sel_fg, bg = p.bl_sel_bg },
+      modified_selected = { fg = p.bl_mod, bg = p.bl_sel_bg },
+      separator_selected = { fg = p.bl_fill, bg = p.bl_sel_bg },
+    }
+    for key, def in pairs(hls) do
+      if type(def) == "table" then
+        def.default = false
+        if key:match("_selected$") then
+          def.bg = p.bl_sel_bg
+        elseif key:match("_visible$") then
+          def.bg = p.bl_bg
+        elseif key ~= "fill" and not key:match("^offset") then
+          def.bg = p.bl_bg
+        end
+      end
     end
+    for key, attrs in pairs(patch) do
+      hls[key] = vim.tbl_extend("force", hls[key] or {}, attrs)
+    end
+    bl_hl.reset_icon_hl_cache()
+    bl_hl.set_all(bl_cfg)
+    vim.cmd("redrawtabline")
   end
-  vim.api.nvim_set_hl(0, "BufferLineBufferSelected", { fg = p.bl_sel_fg, bg = p.bl_sel_bg, bold = true })
-  vim.api.nvim_set_hl(0, "BufferLineIndicatorSelected", { fg = p.bl_sel_fg, bg = p.bl_sel_bg })
-  vim.api.nvim_set_hl(0, "BufferLineCloseButtonSelected", { fg = p.bl_sel_fg, bg = p.bl_sel_bg })
-  vim.api.nvim_set_hl(0, "BufferLineModifiedSelected", { fg = p.bl_mod, bg = p.bl_sel_bg })
-  vim.api.nvim_set_hl(0, "BufferLineSeparatorSelected", { fg = p.bl_fill, bg = p.bl_sel_bg })
 end
 
 local function apply_overrides(name)
