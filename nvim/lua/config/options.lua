@@ -3,6 +3,9 @@
 -- Add any additional options here
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.numberwidth = 2
+vim.opt.signcolumn = "yes:1"
+vim.opt.statuscolumn = ""
 -- vim.opt.tabstop = 4
 -- vim.opt.shiftwidth = 4
 -- vim.opt.softtabstop = 4
