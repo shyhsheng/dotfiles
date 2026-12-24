@@ -37,6 +37,7 @@ local palettes = {
   tokyonight = {
     gutter_bg = "#1b1e2d",
     cursor_nr_bg = "#3d59a1",
+    cursor_line_bg = "#323854",
     nr_above = "#7aa2f7",
     nr_current = "#ffc777",
     nr_below = "#bb9af7",
@@ -50,6 +51,7 @@ local palettes = {
   catppuccin = {
     gutter_bg = "#181825",
     cursor_nr_bg = "#45475a",
+    cursor_line_bg = "#313244",
     nr_above = "#89b4fa",
     nr_current = "#f9e2af",
     nr_below = "#cba6f7",
@@ -63,6 +65,7 @@ local palettes = {
   kanagawa = {
     gutter_bg = "#16161d",
     cursor_nr_bg = "#2d4f67",
+    cursor_line_bg = "#2d2d3d",
     nr_above = "#7e9cd8",
     nr_current = "#e6c384",
     nr_below = "#957fb8",
@@ -82,6 +85,7 @@ local function apply_palette(p)
   vim.api.nvim_set_hl(0, "LineNrBelow", { fg = p.nr_below, bg = p.gutter_bg })
   vim.api.nvim_set_hl(0, "SignColumn", { bg = p.gutter_bg })
   vim.api.nvim_set_hl(0, "FoldColumn", { fg = p.bl_fg, bg = p.gutter_bg })
+  vim.api.nvim_set_hl(0, "CursorLine", { bg = p.cursor_line_bg })
   vim.api.nvim_set_hl(0, "CursorLineNr", { fg = p.nr_current, bg = p.cursor_nr_bg, bold = true })
   vim.api.nvim_set_hl(0, "CursorLineSign", { bg = p.cursor_nr_bg })
   vim.api.nvim_set_hl(0, "CursorLineFold", { fg = p.nr_current, bg = p.cursor_nr_bg })
