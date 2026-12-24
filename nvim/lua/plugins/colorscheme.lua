@@ -36,9 +36,9 @@ end
 local palettes = {
   tokyonight = {
     gutter_bg = "#1b1e2d",
-    cursor_nr_bg = "#2e344f",
+    cursor_nr_bg = "#3d59a1",
     nr_above = "#7aa2f7",
-    nr_current = "#ff9e64",
+    nr_current = "#ffc777",
     nr_below = "#bb9af7",
     bl_fill = "#16161e",
     bl_bg = "#1e2233",
@@ -49,9 +49,9 @@ local palettes = {
   },
   catppuccin = {
     gutter_bg = "#181825",
-    cursor_nr_bg = "#313244",
+    cursor_nr_bg = "#45475a",
     nr_above = "#89b4fa",
-    nr_current = "#fab387",
+    nr_current = "#f9e2af",
     nr_below = "#cba6f7",
     bl_fill = "#11111b",
     bl_bg = "#181825",
@@ -62,9 +62,9 @@ local palettes = {
   },
   kanagawa = {
     gutter_bg = "#16161d",
-    cursor_nr_bg = "#2a2a37",
+    cursor_nr_bg = "#2d4f67",
     nr_above = "#7e9cd8",
-    nr_current = "#ffa066",
+    nr_current = "#e6c384",
     nr_below = "#957fb8",
     bl_fill = "#16161d",
     bl_bg = "#1f1f28",
